@@ -1,0 +1,21 @@
+[submodule "libs/eigen"]
+	path = libs/eigen
+	url = https://github.com/eigen-mirror/eigen.git
+[submodule "libs/glm"]
+	path = libs/glm
+	url = https://github.com/g-truc/glm.git
+[submodule "libs/cgal"]
+	path = libs/cgal
+	url = https://github.com/CGAL/cgal.git
+[submodule "libs/boost-math"]
+	path = libs/boost-math
+	url = https://github.com/boostorg/math.git
+[submodule "libs/fftw"]
+	path = libs/fftw
+	url = https://github.com/FFTW/fftw3.git
+[submodule "libs/openblas"]
+	path = libs/openblas
+	url = https://github.com/OpenMathLib/OpenBLAS.git
+[submodule "libs/gsl"]
+	path = libs/gsl
+	url = https://github.com/ampl/gsl.git
