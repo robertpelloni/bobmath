@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja and a C++17 compiler cover every pin; CGAL additionally needs GMP/MPFR development packages on the host.
+
+## Build order (against the pinned references)
+1. `libs/openblas` (the BLAS/LAPACK base). 2. Header libraries `libs/eigen` and `libs/glm` — no build, but their test suites configure against the built BLAS. 3. `libs/gsl` and `libs/fftw` (CMake builds). 4. `libs/boost-math` (header-mostly; run its test suite against the system Boost headers it expects). 5. `libs/cgal` last — it configures against GMP/MPFR and optionally Eigen.
+
+## Entry points
+Per library: `cmake -S . -B build -G Ninja && ninja -C build`, run from each `libs/*` directory; the combined bobmath tree gets one top-level CMake superbuild when the combine starts.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's own ctest suite green at its pin. 3. A cross-check harness: the same matrix/FFT problems through Eigen, GSL, and OpenBLAS with results diffed to tolerance — agreement is the pass, not compilation.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
